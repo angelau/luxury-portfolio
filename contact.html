@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — KRONOS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   
+    <div class="custom-cursor"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <a href="index.html" class="brand-logo">KRONOS</a>
+        <div class="nav-links">
+            <a href="index.html#work" class="nav-item">Selected Work</a>
+            <a href="studio.html" class="nav-item">The Studio</a>
+            <a href="contact.html" class="nav-item">Contact</a>
+
+            
+            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+                <span class="theme-dot"></span>
+            </button>
+        </div>
+    </nav>
+
+   
+    <main>
+        <section class="contact-section">
+            <div class="contact-grid">
+                
+               
+                <div class="contact-meta-box">
+                    <p class="section-label">Inquiries</p>
+                    <h1 class="contact-main-title">LET'S BUILD TIMELESS SPACES.</h1>
+                    
+                    <div class="location-directory">
+                        <div class="directory-item">
+                            <h3 class="directory-city">Lagos</h3>
+                            <p class="directory-detail">Victoria Island, Phase 1</p>
+                            <p class="directory-detail">lagos@kronos-spatial.com</p>
+                        </div>
+                        
+                        <div class="directory-item">
+                            <h3 class="directory-city">London</h3>
+                            <p class="directory-detail">Shoreditch High St, E1</p>
+                            <p class="directory-detail">london@kronos-spatial.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="contact-form-box">
+                    <form action="#" method="POST" class="luxury-form">
+                        
+                        <div class="form-group">
+                            <label for="user-name" class="form-label">01 / What is your name?</label>
+                            <input type="text" id="user-name" name="name" class="form-input" placeholder="John Doe" required autocomplete="name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="user-email" class="form-label">02 / What is your email address?</label>
+                            <input type="email" id="user-email" name="email" class="form-input" placeholder="john@example.com" required autocomplete="email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="user-project" class="form-label">03 / Describe your vision or commission context</label>
+                            <textarea id="user-project" name="project" class="form-textarea" placeholder="A brief summary of the location, scope, and timeline..." rows="4" required></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit-btn">
+                            <span>Submit Commission Inquiry</span>
+                            <div class="btn-arrow">→</div>
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- 1. Load Lenis Smooth Scroll Engine First -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <!-- 2. Load core GSAP libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- 3. Your local script -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+:root {
+    --color-bg: #0d0d0d;       
+    --color-text: #f5f5f7;     
+    --color-muted: #86868b;    
+    --font-primary: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --theme-transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1), color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+body.light-theme {
+    --color-bg: #f5f5f7;       
+    --color-text: #0d0d0d;     
+    --color-muted: #6e6e73;    
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-primary);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    transition: var(--theme-transition); 
+}
+
+/* ==========================================================================
+   2. THIRD-PARTY PLUGIN FRAMEWORKS (Lenis Smooth Scroll Requirements)
+   ========================================================================== */
+html.lenis, html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important; 
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overflow: clip;
+}
+
+.lenis.lenis-scrolling iframe {
+    pointer-events: none; 
+}
+
+/* ==========================================================================
+   3. GLOBAL UI COMPONENTS & HARDWARE ACCELERATION
+   ========================================================================== */
+.custom-cursor {
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-text);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference; 
+    transition: width 0.3s ease, height 0.3s ease;
+    will-change: width, height, left, top; 
+}
+
+
+.nav-container {
+    width: 100%;
+    padding: 2.5rem 4%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    mix-blend-mode: difference;
+
+    .brand-logo {
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-decoration: none;
+        color: var(--color-text);
+        font-size: 1.2rem;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2.5rem;
+
+        .nav-item {
+            text-decoration: none;
+            color: var(--color-text);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+
+
+        .theme-toggle-btn {
+            background: none;
+            border: 1px solid var(--color-text);
+            width: 38px;
+            height: 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 0 3px;
+            transition: border-color 0.5s ease;
+
+            .theme-dot {
+                width: 12px;
+                height: 12px;
+                background-color: var(--color-text);
+                border-radius: 50%;
+                position: absolute;
+                left: 3px;
+                transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.5s ease;
+                will-change: transform;
+            }
+        }
+    }
+}
+
+body.light-theme .theme-toggle-btn .theme-dot {
+    transform: translateX(18px);
+}
+
+/* ==========================================================================
+   4. EDITORIAL HERO LAYOUT
+   ========================================================================== */
+.hero-section {
+    height: 100vh;
+    width: 100%;
+    padding: 0 4%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    position: relative;
+}
+
+.hero-title-wrapper {
+    margin-top: 10vh;
+
+    .hero-title {
+        font-size: clamp(3.5rem, 8vw, 10rem); 
+        font-weight: 500;
+        line-height: 0.9;
+        letter-spacing: -2px;
+        text-transform: uppercase;
+        
+        &.italic {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-weight: 300;
+            padding-left: 2rem; 
+        }
+    }
+}
+
+.hero-footer-grid {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 4%;
+    width: 92%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+    transition: border-color 0.8s ease;
+
+    .label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--color-muted);
+        margin-bottom: 0.25rem;
+        transition: color 0.8s ease;
+    }
+
+    .subtext {
+        font-size: 0.85rem;
+    }
+
+    .scroll-line {
+        width: 1px;
+        height: 50px;
+        background-color: var(--color-text);
+        margin-top: 0.5rem;
+        transform-origin: top;
+        animation: pulseLine 2s infinite ease-in-out;
+    }
+}
+
+/* ==========================================================================
+   5. ASYMMETRIC PROJECT SHOWCASE GRID
+   ========================================================================== */
+.featured-section {
+    min-height: 100vh;
+    width: 100%;
+    padding: 15vh 4%;
+}
+
+.featured-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 25vh; 
+}
+
+.project-card {
+    width: 55%; 
+    display: flex;
+    flex-direction: column;
+    
+    &.--left {
+        align-self: flex-start;
+    }
+
+    &.--right {
+        align-self: flex-end;
+    }
+
+    .image-wrapper {
+        width: 100%;
+        height: 65vh;
+        overflow: hidden;
+        background-color: #1a1a1a;
+        
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(40%);
+            will-change: transform; 
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+
+            &:hover {
+                transform: scale(1.03);
+                filter: grayscale(0%);
+            }
+        }
+    }
+
+    .project-info {
+        margin-top: 1.5rem;
+        display: grid;
+        grid-template-columns: 50px 1fr;
+        
+        .project-number {
+            padding-top: 10%;
+            font-family: Georgia, serif;
+            font-style: italic;
+            color: var(--color-muted);
+            transition: color 0.8s ease;
+        }
+
+        .project-title {
+            font-size: 1.75rem;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+        }
+
+        .project-category {
+            grid-column: 2;
+            font-size: 0.85rem;
+            color: var(--color-muted);
+            margin-top: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: color 0.8s ease;
+        }
+    }
+}
+
+/* ==========================================================================
+   6. MICRO-INTERACTIONS & MOTION TIMELINES
+   ========================================================================== */
+@keyframes pulseLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.text-line-child {
+    transform: translateY(100%); 
+    animation: luxuryReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-title-wrapper div:nth-child(1) .text-line-child { animation-delay: 0.1s; }
+.hero-title-wrapper div:nth-child(2) .text-line-child { animation-delay: 0.25s; }
+.hero-title-wrapper div:nth-child(3) .text-line-child { animation-delay: 0.4s; }
+
+@keyframes luxuryReveal {
+    to {
+        transform: translateY(0%); 
+    }
+}
+
+/* ==========================================================================
+   7. RESPONSIVE MEDIA QUERIES (Mobile Breakpoints)
+   ========================================================================== */
+@media (max-width: 768px) {
+    
+    .custom-cursor {
+        display: none !important; 
+    }
+
+    .nav-container {
+        padding: 1.5rem 6%;
+        
+        .nav-links {
+            gap: 1.25rem;
+            
+            .nav-item {
+                font-size: 0.75rem; 
+            }
+        }
+    }
+
+    .hero-title-wrapper {
+        margin-top: 5vh;
+
+        .hero-title {
+            letter-spacing: -1px;
+            
+            &.italic {
+                padding-left: 0.5rem; 
+            }
+        }
+    }
+
+    .hero-footer-grid {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        width: 100%;
+        margin-top: 8vh;
+        padding-top: 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem;
+
+        .hero-scroll-indicator {
+            display: none; 
+        }
+    }
+
+    .featured-section {
+        padding: 8vh 6%;
+    }
+
+    .featured-container {
+        gap: 12vh; 
+    }
+
+    .project-card {
+        width: 100%; 
+        align-self: flex-start; 
+
+        .image-wrapper {
+            height: 45vh; 
+        }
+
+        .project-info {
+            margin-top: 1rem;
+            grid-template-columns: 35px 1fr;
+
+            .project-title {
+                font-size: 1.4rem;
+            }
+        }
+    }
+}
+
+/* ==========================================================================
+   8. STUDIO PROFILE & CAPABILITIES EDITORIAL LAYOUTS
+   ========================================================================== */
+.section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-muted);
+    margin-bottom: 2rem;
+}
+
+.studio-hero {
+    min-height: 80vh;
+    width: 100%;
+    padding: 25vh 4% 10vh 4%;
+    display: flex;
+    align-items: center;
+}
+
+.manifesto-wrapper {
+    max-width: 80%;
+
+    .manifesto-text {
+        font-size: clamp(2rem, 4.5vw, 4.5rem);
+        font-weight: 400;
+        line-height: 1.15;
+        letter-spacing: -1px;
+    }
+}
+
+
+.studio-profile {
+    width: 100%;
+    padding: 10vh 4%;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 8%;
+    align-items: center;
+}
+
+.profile-text-box {
+    padding-right: 5%;
+
+    .profile-title {
+        font-size: clamp(2rem, 3.5vw, 3rem);
+        font-weight: 400;
+        line-height: 1.2;
+        margin-bottom: 2.5rem;
+        letter-spacing: -0.5px;
+    }
+
+    .profile-paragraph {
+        font-size: 1.05rem;
+        line-height: 1.6;
+        color: var(--color-text);
+        opacity: 0.85;
+        margin-bottom: 1.8rem;
+    }
+}
+
+
+.studio-capabilities {
+    width: 100%;
+    padding: 15vh 4%;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 10vh;
+    transition: border-color 0.8s ease;
+}
+
+body.light-theme .studio-capabilities {
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+.matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+    margin-top: 2rem;
+}
+
+.matrix-item {
+    display: flex;
+    flex-direction: column;
+
+    .matrix-num {
+        font-family: Georgia, serif;
+        font-style: italic;
+        font-size: 1.1rem;
+        color: var(--color-muted);
+        margin-bottom: 1rem;
+    }
+
+    .matrix-title {
+        font-size: 1.5rem;
+        font-weight: 400;
+        margin-bottom: 1rem;
+        letter-spacing: -0.5px;
+    }
+
+    .matrix-desc {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        color: var(--color-muted);
+    }
+}
+
+/* ==========================================================================
+   STUDIO MOBILE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 968px) {
+    .matrix-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .manifesto-wrapper {
+        max-width: 100%;
+    }
+    
+    .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+    }
+    
+    .profile-text-box {
+        padding-right: 0;
+    }
+}
+
+/* ==========================================================================
+   9. PREMIUM MINIMALIST CONTACT LAYOUT & INPUT FIELDS
+   ========================================================================== */
+.contact-section {
+    min-height: 100vh;
+    width: 100%;
+    padding: 22vh 4% 10vh 4%;
+    display: flex;
+    align-items: center;
+}
+
+.contact-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    align-items: flex-start;
+}
+
+/
+.contact-meta-box {
+    .contact-main-title {
+        font-size: clamp(2.2rem, 4.5vw, 4.2rem);
+        font-weight: 500;
+        line-height: 1.1;
+        letter-spacing: -1.5px;
+        text-transform: uppercase;
+        margin-bottom: 5rem;
+    }
+}
+
+.location-directory {
+    display: flex;
+    gap: 4rem;
+
+    .directory-item {
+        .directory-city {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.2px;
+        }
+
+        .directory-detail {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--color-muted);
+            transition: color 0.8s ease;
+        }
+    }
+}
+
+
+.contact-form-box {
+    width: 100%;
+}
+
+.luxury-form {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+
+    .form-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--color-muted);
+        margin-bottom: 1rem;
+        transition: color 0.8s ease;
+    }
+
+    
+    .form-input, .form-textarea {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 0;
+        padding: 0.75rem 0;
+        color: var(--color-text);
+        font-family: var(--font-primary);
+        font-size: 1.1rem;
+        outline: none;
+        transition: border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1), color 0.8s ease;
+        resize: none;
+
+        &::placeholder {
+            color: var(--color-muted);
+            opacity: 0.35;
+        }
+
+        &:focus {
+            border-bottom-color: var(--color-text);
+        }
+    }
+}
+
+body.light-theme .form-input, 
+body.light-theme .form-textarea {
+    border-bottom-color: rgba(0, 0, 0, 0.15);
+}
+
+
+.form-submit-btn {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px solid var(--color-text);
+    color: var(--color-text);
+    padding: 1.2rem 2.5rem;
+    font-family: var(--font-primary);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: relative;
+    overflow: hidden;
+    margin-top: 1rem;
+    transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.8s ease;
+
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--color-text);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: -1;
+    }
+
+    .btn-arrow {
+        font-size: 1.1rem;
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    &:hover {
+        color: var(--color-bg);
+
+        &::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .btn-arrow {
+            transform: translateX(6px);
+        }
+    }
+}
+
+/* ==========================================================================
+   CONTACT MOBILE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 968px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 6rem;
+    }
+
+    .contact-meta-box .contact-main-title {
+        margin-bottom: 3.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .location-directory {
+        flex-direction: column;
+        gap: 2.5rem;
+    }
+    
+    .form-submit-btn {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
